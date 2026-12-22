@@ -1,0 +1,7 @@
+1. MCP server has 3 parts for req, res cycle 
+    a. stdin --> for client input
+    b. stderr --> for 
+    c. stdout --> for output
+
+2. We should not use print statements in mcp server codebase, if need to log something use logging library in MCP
+3. MCP server should be self sustained, it should have everything whatever it need already

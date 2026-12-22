@@ -1,0 +1,260 @@
+ChatCompletion(
+    id='chatcmpl-675',
+    choices=[
+        Choice(
+            finish_reason='tool_calls',
+            index=0,
+            logprobs=None,
+            message=ChatCompletionMessage(
+                content='',
+                refusal=None,
+                role='assistant',
+                annotations=None,
+                audio=None,
+                function_call=None,
+                tool_calls=[
+                    ChatCompletionMessageFunctionToolCall(
+                        id='xdiGpncAiJOm1O7pNA0SU9QxZSDzzF9K',
+                        function=Function(
+                            arguments='{}',
+                            name='get_current_time'
+                        ),
+                        type='function',
+                        index=0
+                    )
+                ]
+            )
+        )
+    ],
+    created=1792339543,
+    model='qwen3:4b-instruct',
+    object='chat.completion',
+    metadata=None,
+    moderation=None,
+    service_tier=None,
+    system_fingerprint='fp_ollama',
+    usage=CompletionUsage(
+        completion_tokens=17,
+        prompt_tokens=315,
+        total_tokens=332,
+        completion_tokens_details=None,
+        prompt_tokens_details=PromptTokensDetails(
+            audio_tokens=None,
+            cache_write_tokens=None,
+            cached_tokens=0,
+            image_tokens=0,
+            text_tokens=0
+        )
+    )
+)
+
+
+
+
+ChatCompletion(
+    id='chatcmpl-812',
+    choices=[
+        Choice(
+            finish_reason='tool_calls',
+            index=0,
+            logprobs=None,
+            message=ChatCompletionMessage(
+                content='',
+                refusal=None,
+                role='assistant',
+                annotations=None,
+                audio=None,
+                function_call=None,
+                tool_calls=[
+                    ChatCompletionMessageFunctionToolCall(
+                        id='fJenR6CxkQlco3ePPBJHwTOuUNvDPnkH',
+                        function=Function(
+                            arguments='{"city":"Bangalore"}',
+                            name='get_city_weather'
+                        ),
+                        type='function',
+                        index=0
+                    )
+                ]
+            )
+        )
+    ],
+    created=1792339973,
+    model='qwen3:4b-instruct',
+    object='chat.completion',
+    metadata=None,
+    moderation=None,
+    service_tier=None,
+    system_fingerprint='fp_ollama',
+    usage=CompletionUsage(
+        completion_tokens=22,
+        prompt_tokens=412,
+        total_tokens=434,
+        completion_tokens_details=None,
+        prompt_tokens_details=PromptTokensDetails(
+            audio_tokens=None,
+            cache_write_tokens=None,
+            cached_tokens=0,
+            image_tokens=0,
+            text_tokens=None
+        )
+    )
+)
+
+
+
+
+ChatCompletion(
+    id='chatcmpl-781',
+    choices=[
+        Choice(
+            finish_reason='tool_calls',
+            index=0,
+            logprobs=None,
+            message=ChatCompletionMessage(
+                content='',
+                refusal=None,
+                role='assistant',
+                annotations=None,
+                audio=None,
+                function_call=None,
+                tool_calls=[
+                    ChatCompletionMessageFunctionToolCall(
+                        id='call_3w3kj8bm',
+                        function=Function(
+                            arguments='{}',
+                            name='get_current_time'
+                        ),
+                        type='function',
+                        index=0
+                    ),
+                    ChatCompletionMessageFunctionToolCall(
+                        id='call_fem3gd0g',
+                        function=Function(
+                            arguments='{"city":"Bangalore"}',
+                            name='get_city_weather'
+                        ),
+                        type='function',
+                        index=1
+                    )
+                ],
+                reasoning='Okay, the user is asking for the current time and weather in Bangalore. Let me check the tools provided.\n\nFirst, I need to get the current time. There\'s a function called get_current_time that returns the time in YYYY-MM-DD HH:MM:SS format. So I should call that.\n\nThen, for the weather in Bangalore, the get_city_weather function takes a city name. The city here is Bangalore. So I need to call that function with city: "Bangalore".\n\nWait, the user might have spelled it as Bangalore, but the function expects a city name. I should use "Bangalore" as the city parameter.\n\nI need to make two separate tool calls here. Let me structure the JSON for each.\n\nFor get_current_time: it doesn\'t require any arguments, so arguments will be an empty object.\n\nFor get_city_weather: arguments should be {"city": "Bangalore"}.\n\nI have to output each tool call in separate tool_call tags. Let me check the word count to stay under 50 words.\n\nWait, the problem says to answer in less than 50 words. But since the user is asking for two pieces of information, I need to call both functions. The assistant\'s response should be the tool calls, not the actual data. So the answer here is the two tool calls.\n\nWait, the instructions say that the assistant should answer in less than 50 words. But the user\'s question requires two function calls. The assistant must output the tool calls within tool_call tags.\n\nSo the correct response is two tool_call entries. Let me write that.\n\nFirst tool call: get_current_time with no args.\n\nSecond tool call: get_city_weather with city: Bangalore.\n\nCheck the JSON structure. The arguments for get_city_weather should be a JSON object with city as key.\n\nLet me make sure the city name is correctly spelled. The user said "Bangalore", so that\'s correct.\n\nI think that\'s it. Let me format the tool_call XML.\n'
+            )
+        )
+    ],
+    created=1792340278,
+    model='qwen3:4b',
+    object='chat.completion',
+    metadata=None,
+    service_tier=None,
+    system_fingerprint='fp_ollama',
+    usage=CompletionUsage(
+        completion_tokens=447,
+        prompt_tokens=270,
+        total_tokens=717,
+        completion_tokens_details=CompletionTokensDetails(
+            audio_tokens=None,
+            reasoning_tokens=None,
+            accepted_prediction_tokens=None,
+            rejected_prediction_tokens=None
+        )
+    )
+)
+
+
+
+
+ChatCompletion(
+    id='chatcmpl-1',
+    choices=[
+        Choice(
+            finish_reason='stop',
+            index=0,
+            logprobs=None,
+            message=ChatCompletionMessage(
+                content="Hi there! To check your city's weather, I'll need your location. Could you share the city name? 😊",
+                refusal=None,
+                role='assistant',
+                annotations=None,
+                audio=None,
+                function_call=None,
+                tool_calls=None,
+                reasoning='Okay, the user wants to know the weather of the city where they live. But wait, I don\'t have access to their location. The functions provided don\'t include a way to get the user\'s current city. The get_city_weather function requires the city name as an argument. Since I don\'t know which city they live in, I can\'t call that function directly.\n\nHmm, maybe I should ask them to specify the city. But the user\'s message says "the city where I live," so they expect me to know. Wait, the tools don\'t have a function to get the user\'s location. So I can\'t determine the city. I should respond that I need their city name to proceed. Let me check the tools again.\n\nThe available tools are get_current_time, get_city_weather, and web_search. None of them can get the user\'s current city. So the best I can do is inform them that I need the city name to check the weather. So I\'ll politely ask for the city name in a friendly way.\n\nI need to keep the response under 50 words. Let me phrase it: "Hi there! To check your city\'s weather, I\'ll need your location. Could you share the city name? 😊" That\'s 24 words. Perfect.\n'
+            )
+        )
+    ],
+    created=1792340832,
+    model='qwen3:4b',
+    object='chat.completion',
+    metadata=None,
+    service_tier=None,
+    system_fingerprint='fp_ollama',
+    usage=CompletionUsage(
+        completion_tokens=293,
+        prompt_tokens=269,
+        total_tokens=562,
+        completion_tokens_details=None,
+        prompt_tokens_details=PromptTokensDetails(
+            audio_tokens=None,
+            reasoning_tokens=None,
+            accepted_prediction_tokens=None,
+            rejected_prediction_tokens=None
+        )
+    )
+)
+
+
+
+
+
+ChatCompletion(
+    id='chatcmpl-70',
+    choices=[
+        Choice(
+            finish_reason='tool_calls',
+            index=0,
+            logprobs=None,
+            message=ChatCompletionMessage(
+                content='',
+                refusal=None,
+                role='assistant',
+                annotations=None,
+                audio=None,
+                function_call=None,
+                tool_calls=[
+                    ChatCompletionMessageFunctionToolCall(
+                        id='call_53ckqpg9',
+                        function=Function(
+                            arguments='{}',
+                            name='get_user_city'
+                        ),
+                        type='function',
+                        index=0
+                    )
+                ],
+                reasoning='Okay, the user is asking about the weather of the city where they live. Let me see. I need to figure out which city they\'re in first. The functions available include get_user_city which takes the user\'s IP to find their city. Once I have the city name, I can then use get_city_weather with that city to get the weather.\n\nSo the first step is to call get_user_city to get the city. Then, with the city name, call get_city_weather. But maybe the user\'s city is already known? Wait, no, the user didn\'t specify, so I need to get their city first.\n\nWait, the get_user_city function doesn\'t take any arguments. So I should start by getting the user\'s city. Then use that city in the weather function. Let me check the tools again. The get_user_city function has no arguments, so the first tool call should be get_user_city. Then, once I have the city, use get_city_weather with that city\'s name.\n\nSo the answer needs to first call get_user_city. Let me structure the tool call. The user\'s message is "what is the weather of the city where i live?" So I need to get their city first. So the first tool is get_user_city with no arguments. Then the next step would be get_city_weather with the city name from the first call. But since I can only do one tool call at a time, the initial response should be the get_user_city call.\n\nWait, the problem says "for each function call, return a json object". So in the assistant\'s response, I should output the first tool call. Since the user\'s city is needed to get the weather, I must first get the city using get_user_city. So the tool call here is get_user_city with no arguments.\n\nYes, that\'s correct. So the tool_call should be get_user_city.\n'
+            )
+        )
+    ],
+    created=1792341911,
+    model='qwen3:4b',
+    object='chat.completion',
+    metadata=None,
+    service_tier=None,
+    system_fingerprint='fp_ollama',
+    usage=CompletionUsage(
+        completion_tokens=406,
+        prompt_tokens=307,
+        total_tokens=713,
+        completion_tokens_details=None,
+        prompt_tokens_details=PromptTokensDetails(
+            audio_tokens=None,
+            cache_write_tokens=None,
+            cached_tokens=0,
+            image_tokens=0,
+            text_tokens=0
+        )
+    )
+)
+
+

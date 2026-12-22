@@ -1,0 +1,8 @@
+__pycache__/
+.venv/
+.vscode/
+chat_history/
+chromadb_storage/
+KnowledgeBase/
+.env
+utilities/__pycache__
