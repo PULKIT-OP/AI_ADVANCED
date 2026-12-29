@@ -15,8 +15,8 @@ from testing_code_snippits.memory import list_chats, load_chat, save_chat
 load_dotenv()
 
 client = OpenAI(
-    base_url = os.getenv("BASE_URL"),
-    api_key = os.getenv("API_KEY"),
+    base_url = os.getenv("BASE_URL_GROQ"),
+    api_key = os.getenv("GROQ_API_KEY"),
 )
 
 mcp_client.start()  # Start the MCP client and establish a connection to the server
@@ -49,7 +49,7 @@ def call_tools(tool_call):
 
 def stream_chat(history):
     stream = client.chat.completions.create(
-        model = os.getenv("MODEL"),
+        model = os.getenv("GROQ_MODEL"),
         messages = history,
         tools = TOOLS,
         stream = True
@@ -143,9 +143,9 @@ if existing_chats:
             chat_file_path = last_chat["path"]
             print(f"Resumed: {last_chat['title']} ({len(data['messages'])} messages)")
     
-    elif KeyboardInterrupt:
-        print("\nGoodbye!")
-        exit()
+    # elif KeyboardInterrupt:
+    #     print("\nGoodbye!")
+    #     exit()
 
 
 while True:
